@@ -11,6 +11,42 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
+## Getting Started
+
+### Setup
+1. Clone the repository:
+```sh
+git clone https://github.com/MicrosoftDocs/mslearn-advanced-copilot.git
+cd mslearn-advanced-copilot
+```
+
+2. Install dependencies:
+```sh
+pip install -r requirements.txt
+```
+
+### Running the Application
+Start the FastAPI server:
+```sh
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+The API will be available at:
+- API Documentation: http://localhost:8000/docs
+- OpenAPI Specification: http://localhost:8000/.well-known/openapi.json
+
+### Running Tests
+Execute the test suite using pytest:
+```sh
+pytest
+```
+
+### API Endpoints
+- `GET /countries` - List all available countries
+- `GET /countries/{country}/cities` - List cities for a specific country
+- `GET /countries/{country}/{city}/{month}` - Get weather data for a city in a specific month
+
+
 ## 💪🏽 Exercise
 The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
 
